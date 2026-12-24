@@ -1,2 +1,71 @@
-# smart-attendance
-Face-recognition attendance management system using C++, OpenCV, and SQLite
+# Smart Attendance
+
+Detect duplicate registrations and late arrivals using OpenCV, C++, and SQLite.
+
+![Status](https://img.shields.io/badge/status-prototype-blue)
+![Frontend](https://img.shields.io/badge/frontend-HTML%2FCSS%2FJS-orange)
+![Backend](https://img.shields.io/badge/backend-Flask%20REST-green)
+
+## Features
+
+- Face recognition
+- Duplicate prevention
+- Late-arrival detection
+- CSV attendance export
+- SQLite records
+
+## Tech stack
+
+- C++17
+- OpenCV
+- SQLite
+- Python
+- Flask
+
+## Run locally
+
+```bash
+python -m venv .venv
+source .venv/bin/activate
+pip install -r backend/requirements.txt
+python backend/app.py
+```
+
+Open `http://localhost:5000`.
+
+## API endpoints
+
+| Method | Endpoint | Purpose |
+|---|---|---|
+| GET | `/api/health` | Service health |
+| POST | `/api/auth/demo` | Demo authentication response |
+| GET | `/api/demo` | Interactive demo status |
+| GET | `/api/modules` | Project module list |
+
+## Environment
+
+| Variable | Default | Purpose |
+|---|---|---|
+| `PORT` | `5000` | Server port |
+| `CORS_ORIGINS` | `*` | Allowed API origins |
+| `FLASK_DEBUG` | `0` | Flask debug mode |
+
+## Project structure
+
+```text
+frontend/   # Website and interactive UI
+backend/    # Flask REST API
+README.md
+Dockerfile
+```
+
+## Docker
+
+```bash
+docker build -t smart-attendance .
+docker run --rm -p 5000:5000 smart-attendance
+```
+
+## Disclaimer
+
+This repository contains a demonstrable product prototype. Production deployment requires authentication hardening, secure data storage, privacy review, monitoring, and compliance controls appropriate to the domain.
